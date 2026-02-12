@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>валентинка💘</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+img {
+    width: 180px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ff4d88;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    position: relative;
+    display: flex;
+    gap: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background-color: #ff4d88;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ffffff;
+    color: #ff4d88;
+    border: 2px solid #ff4d88;
+    position: relative;
+}
+
+.hearts {
+    position: absolute;
+    font-size: 24px;
+    animation: float 3s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-200px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeXU4YnU3Zmltd2Nwa2diZXduOHZrZWRtYjNoY3p4djlydnhhbXVsYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/901mxGLGQN2PyCQpoc/giphy.gif" alt="cute">
+
+<h2>ты будешь моим валентином?💖</h2>
+
+<div class="buttons">
+    <button id="yesBtn">да❤️</button>
+    <button id="noBtn">нет🥺</button>
+</div>
+
+<script>
+let noClickCount = 0;
+
+const noTexts = [
+    "нет🥺",
+    "ты хорошо подумал?",
+    "точно?",
+    "ты уверен?",
+    "это твой последний шанс..."
+];
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+noBtn.onclick = function() {
+    noClickCount++;
+
+    if (noClickCount < noTexts.length) {
+        noBtn.innerText = noTexts[noClickCount];
+        yesBtn.style.transform = scale(${1 + noClickCount * 0.2});
+        noBtn.style.transform = translateX(${noClickCount * 40}px);
+    } else {
+        noBtn.style.display = "none";
+    }
+};
+
+yesBtn.onclick = function() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d88;">ура ураа))</h1>
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcm9qdGk4dmNkaXd6dTV0ZzhoMm5lNWxiM2NzY2NyeG93dTJ2cWM4ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif">
+    `;
+
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.innerHTML = "💕";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+    }
+};
+</script>
+
+</body>
+</html>
